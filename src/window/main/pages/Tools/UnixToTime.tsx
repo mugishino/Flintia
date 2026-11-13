@@ -55,7 +55,7 @@ export function UnixToTime() {
                     "UTC+12 ニュージーランド",
                     "UTC+13 トンガ, サモア, UTC-11より1日早い",
                     "UTC+14 キリバス(ライン諸島), UTC-10より1日早い",
-                ].map((v, i) => [-12+i, v]))} select={zone} onSelectChange={v => setZone(v)} className="w-1/2" labelClassName="truncate"/>
+                ].map((v, i) => [-12+i, v]))} select={zone} onSelectChange={v => setZone(v)} className="max-w-1/2 min-w-1/2" labelClassName="truncate"/>
             </div>
             <button onClick={() => {
                 Clipboards.copyText(text);
