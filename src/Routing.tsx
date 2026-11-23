@@ -13,7 +13,6 @@ import { System } from "./window/main/pages/System/System";
 import { MemeStock } from "./window/main/pages/MemeStock";
 import { VideoCut } from "./window/main/pages/VideoCut";
 import { Reminder } from "./window/main/pages/Reminder";
-import { Launcher } from "./window/launcher/Launcher";
 import { Logger } from "./module/Logger";
 import { Roulette } from "./window/main/pages/Roulette";
 import { FontManager } from "./window/main/pages/FontManager";
@@ -56,7 +55,6 @@ export class Routing {
         .set("/System"       , {element: <System      />, sidebar: {pos: "Bottom", label: "System"}})
 
         .set("/Auth"         , {element: <Auth        />, option: {parentPage: "/Password"}})
-        .set("/Launcher"     , {element: <Launcher    />})
         ;
 
     public static useNavigate() {

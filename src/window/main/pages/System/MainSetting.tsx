@@ -10,7 +10,6 @@ import { getAppdataDirFile, Paths } from "~/util/path";
 import { ReloadTheme } from "~/Theme";
 import { openPath } from "@tauri-apps/plugin-opener";
 import { Section } from "~/components/Section";
-import { CreateLauncherWindow } from "~/window/launcher/Launcher";
 import { TabSwitch } from "./MainSetting/TabSwitch";
 
 export function MainSetting() {
@@ -28,8 +27,6 @@ export function MainSetting() {
     const [hotkeyOk, setHotkeyOk] = useState(true);
 
     const [theme, setTheme] = useState<string>("Default_Dark");
-
-    const [enableLauncher, setEnableLauncher] = useState(true);
 
     const [showTabSwitch, setShowTabSwtich] = useState(false);
 
@@ -50,7 +47,6 @@ export function MainSetting() {
         setKey  (config.hotkey_main );
 
         setTheme(config.theme);
-        setEnableLauncher(config.enable_launcher);
     }, []);
 
     useEffectAsync(async() => {
@@ -64,12 +60,6 @@ export function MainSetting() {
             config.hotkey_main  = key as HotkeyMainKeys;
         }).save();
     }, [shift, ctrl, alt, win, key]);
-
-    useEffectAsync(async() => {
-        flintiaConfig.edit(config => {
-            config.enable_launcher = enableLauncher;
-        }).save();
-    }, [enableLauncher]);
 
     return(
         <Section title="Main Settings">
@@ -125,17 +115,6 @@ export function MainSetting() {
                         })
                     }
                 </select>
-            </Setting>
-            <Setting title="Enable Launcher">
-                <ToggleSwitch value={enableLauncher} onChange={v => {
-                    setEnableLauncher(v);
-                    // ウィンドウを作成または消す
-                    if (v) {
-                        CreateLauncherWindow();
-                    } else {
-                        FlintiaWindow.get("launcher").then(v => v?.rawWindow.close());
-                    }
-                }}/>
             </Setting>
             <Setting title="TabSwitch">
                 <button onClick={() => setShowTabSwtich(true)}>Open</button>

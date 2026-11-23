@@ -13,16 +13,13 @@ import ReactDOM from "react-dom/client";
 import { BrowserRouter } from "react-router";
 // Flintia
 import { MainWindow } from "./window/main/MainWindow";
-import { CreateLauncherWindow, Launcher } from "./window/launcher/Launcher";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { NotFoundPage } from "./window/main/pages/404";
 import { IS_DEVELOP_MODE } from "./Data";
-import { flintiaConfig } from "./Config";
 import { SVGDefinitions } from "./components/SVGIcon";
 import { ErrorBoundary } from "react-error-boundary";
 import { Line } from "./components/Line";
 
-const config = flintiaConfig.read();
 const windowLabel = getCurrentWindow().label;
 
 // ウィンドウラベルごとにスタイルを与える
@@ -38,15 +35,10 @@ if (IS_DEVELOP_MODE) {
 
 
 
-if (config.enable_launcher) {
-    CreateLauncherWindow();
-}
-
 
 
 const page = {
     "main": <MainWindow/>,
-    "launcher": <Launcher/>,
 }[windowLabel];
 
 

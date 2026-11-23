@@ -8,22 +8,6 @@ export interface DiskInfo {
     available_space: number;
 }
 
-export interface LinkData {
-    link_info: {
-        local_base_path: string,
-    },
-    string_data: {
-        command_line_arguments: string|null,
-        workingDir: string|null,
-    }
-}
-
-export interface UWPAppInfo {
-    display_name: string|null,
-    description: string|null,
-    aumid: string
-}
-
 export interface FontMetadata {
     family_name: string | undefined,
     post_script_name: string | undefined,
@@ -94,19 +78,6 @@ export class WInvoke {
     }
 
     /**
-     * ファイルのアイコンをBase64で取得します。
-     * @param mime mineタイプを先頭につける
-     * @returns base64
-     */
-    public static async getFileIconBase64(path: string, size=32, mime: boolean=true): Promise<Result<string, string>> {
-        return invoke("get_file_icon_base64", {path: path, size: size}).then(base64 => {
-            return Result.Ok((mime ? "data:image/png;base64," : String.empty) + base64);
-        }).catch(reason => {
-            return Result.Err(reason);
-        });
-    }
-
-    /**
      * パスがディレクトリか判別します。
      * @param path 判別したいパス
      * @returns ディレクトリであればtrue
@@ -134,14 +105,6 @@ export class WInvoke {
     }
 
     /**
-     * Windowsのアクセントカラーを取得します。
-     * @returns 取得したアクセントカラーまたはエラー
-     */
-    public static async getWindowsAccentColor(): Promise<Result<{R: number, G: number, B: number, A: number}, string>> {
-        return await Result.fromPromise(invoke("get_windows_accent_color"));
-    }
-
-    /**
      * ウィンドウのDevtoolsを開きます。
      * @param label Devtoolsを開くウィンドウのLabel
      */
@@ -156,23 +119,6 @@ export class WInvoke {
      */
     public static async fileTrash(files: string[]): Promise<Result<undefined, string>> {
         return await Result.fromPromise(invoke("file_trash", {files: files}));
-    }
-
-    /**
-     * lnkファイルを解析します。
-     * @param path 解析するlnkファイル
-     * @returns 解析データ
-     */
-    public static async parseLnk(path: string): Promise<Result<LinkData, string>> {
-        return await Result.fromPromise<LinkData, string>(invoke("parse_lnk", {path: path}));
-    }
-
-    /**
-     * UWPのアプリを全て取得します。
-     * @returns 取得したUWPのアプリ
-     */
-    public static async getUwpApps(): Promise<Result<UWPAppInfo[], string>> {
-        return await Result.fromPromise<UWPAppInfo[], string>(invoke("get_uwp_apps"));
     }
 
     /**

@@ -1,5 +1,4 @@
 import { FlintiaWindow } from "~/Flintia";
-import { Result } from "./class/Result";
 import { Falsy, Nullable } from "./type";
 import { cursorPosition, monitorFromPoint, PhysicalPosition } from "@tauri-apps/api/window";
 
@@ -92,20 +91,6 @@ export function searchFilter(search: string, value: string) {
     const x = search.replaceAll(String.space, String.empty).toLocaleLowerCase();
     const y = value .replaceAll(String.space, String.empty).toLocaleLowerCase();
     return y.includes(x);
-}
-
-/**
- * URLを標準化します。
- * @param text 標準化するURL
- * @returns Result<標準化したURL, エラー文>
- */
-export function normalizeURL(text: string): Result<string, string> {
-    try {
-        const url = new URL(text);
-        return Result.Ok(url.href);
-    } catch (err) {
-        return Result.Err(String(err));
-    }
 }
 
 /**

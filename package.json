@@ -8,7 +8,7 @@
     "build": "tsc && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "knip": "npx knip"
+    "knip": "pnpx knip"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.4",
@@ -37,7 +37,7 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.0.1",
-    "knip": "^6.16.1",
+    "knip": "^6.47.0",
     "typescript": "~6.0.3",
     "vite": "^8.3.8"
   }

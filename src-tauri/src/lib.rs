@@ -7,7 +7,7 @@ use tauri_plugin_autostart::MacosLauncher;
 use tauri_plugin_dialog::{DialogExt, MessageDialogButtons};
 
 pub mod flintia;
-use flintia::{font, invks, launcher, core as fcore};
+use flintia::{font, invks, core as fcore};
 #[cfg(debug_assertions)]
 use flintia::{debug as fdebug};
 
@@ -73,10 +73,6 @@ pub fn run() {
             invks::console_log,
             invks::file_trash,
             invks::get_recursive_files,
-            launcher::get_file_icon_base64,
-            launcher::get_windows_accent_color,
-            launcher::parse_lnk,
-            launcher::get_uwp_apps,
             font::parse_font_metadata,
             font::generate_font_preview,
             font::register_fonts,
