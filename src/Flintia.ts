@@ -34,7 +34,6 @@ export type TaskbarDirection = "Left"|"Top"|"Right"|"Bottom";
 
 export class FlintiaWindow {
     private readonly windowSizeKey: string;
-    private readonly windowPositionKey: string;
 
     readonly rawWindow: Window;
 
@@ -46,7 +45,6 @@ export class FlintiaWindow {
         this.rawWindow = win;
 
         this.windowSizeKey = "WINDOW_SIZE_" + win.label;
-        this.windowPositionKey = "WINDOW_POSITION_" + win.label;
     }
 
     /**
@@ -56,6 +54,7 @@ export class FlintiaWindow {
      */
     private static async init(win: Window) {
         const fw = new FlintiaWindow(win);
+        // tauri側のウィンドウサイズ設定をデフォルトとして扱う
         await fw.setDefaultWindowSize();
         return fw;
     }
@@ -150,11 +149,10 @@ export class FlintiaWindow {
      * @param pos ウィンドウを表示する位置。未指定の場合デフォルト値
      */
     public async show(pos?: LogicalPosition) {
-        if (pos) await this.rawWindow.setPosition(pos);
-        else {
-            const defaultPos = this.getDefaultPosition();
-            if (!defaultPos) await this.rawWindow.center();
-            else await this.rawWindow.setPosition(defaultPos);
+        if (pos) {
+            await this.rawWindow.setPosition(pos);
+        } else {
+            await this.rawWindow.center();
         }
 
         await this.rawWindow.show();
@@ -166,28 +164,6 @@ export class FlintiaWindow {
      */
     public async hide() {
         await this.rawWindow.hide();
-    }
-
-    /**
-     * このウィンドウのデフォルト位置を設定します。
-     * @param pos デフォルトにしたいウィンドウ位置。
-     * @deprecated
-     */
-    public async setDefaultPosition(pos?: LogicalPosition) {
-        const key = this.windowPositionKey;
-        if (!pos) pos = await this.getWindowPosition();
-        SessionData.set(key, pos);
-    }
-
-    /**
-     * このウィンドウのデフォルト位置を取得します。
-     * @returns 未指定の場合undefinedが返ります。
-     * @deprecated
-     */
-    public getDefaultPosition() {
-        const data = SessionData.get<{x: number, y: number}>(this.windowPositionKey);
-        if (!data) return;
-        return new LogicalPosition(data.x, data.y);
     }
 
     /**
@@ -227,7 +203,6 @@ export class FlintiaWindow {
     /**
      * このウィンドウのデフォルトサイズを設定します。
      * @param size デフォルトにしたいウィンドウサイズ。未指定の場合は現在のウィンドウサイズで保存され、既に指定されている場合は上書きされません。
-     * @deprecated
      */
     private async setDefaultWindowSize(size?: LogicalSize) {
         const key = this.windowSizeKey;
@@ -242,7 +217,6 @@ export class FlintiaWindow {
     /**
      * このウィンドウのデフォルトサイズを取得します。
      * @returns デフォルトウィンドウサイズ。指定されていなかった場合nullが返ります。
-     * @deprecated
      */
     public getDefaultWindowSize() {
         const data = SessionData.get<{width: number, height: number}>(this.windowSizeKey);
